@@ -26,21 +26,23 @@ This version targets official **Vega-Lite** example pages. It does not currently
 
 The extension does not run the agent automatically. The agent starts only after an objective is submitted in the WidgetVA Dock.
 
-## Build
+## Repository Contents
 
-From the repository root:
+This repository contains a built Chrome extension package. The repository root is the unpacked extension directory.
 
-```bash
-cd apps/widgetva-system
-npm install
-npm run build:extension
-```
-
-The built extension will be available at:
+Important files:
 
 ```txt
-apps/widgetva-system/extension/dist
+manifest.json
+popup.html
+popup.js
+backgroundServiceWorker.js
+officialVegaLiteContentScript.js
+officialVegaLiteEarlyCaptureContentScript.js
+officialVegaLitePageScript.js
 ```
+
+The source project can rebuild these files, but rebuilding is not required for validation.
 
 ## Install in Chrome
 
@@ -53,10 +55,10 @@ chrome://extensions
 
 3. Enable **Developer mode**.
 4. Click **Load unpacked**.
-5. Select:
+5. Select the cloned repository root:
 
 ```txt
-apps/widgetva-system/extension/dist
+widgetVA-plug-in
 ```
 
 ## Run a Validation
@@ -97,7 +99,7 @@ After **Load WidgetVA**:
 
 - The OpenRouter API key is stored in Chrome extension storage.
 - Do not commit local `.env` files or personal API keys.
-- This branch is for validating the official Vega-Lite page extension path.
+- This repository is a built validation package for the official Vega-Lite page extension path.
 - Some chart-specific semantic actions may still need further coverage on unusual Vega-Lite examples.
 
 ## Reporting Issues
